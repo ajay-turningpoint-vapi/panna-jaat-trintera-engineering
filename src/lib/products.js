@@ -308,3 +308,77 @@ export const products = [
 export function getProduct(slug) {
   return products.find((p) => p.slug === slug);
 }
+
+/*
+ * SEO data per product, mapped from Google Ads keyword research (India).
+ * `title` / `description` feed <title> and meta description; `keywords` feed
+ * meta keywords and the visible "Also searched as" line on the product page.
+ */
+export const productSeo = {
+  "l-type-modular-workstation": {
+    title: "L Shaped Office Desk & Corner Workstation | Trinetra Engineering",
+    description:
+      "L-type modular office workstation — an L shaped desk for office corners with cable raceway and perforated modesty. 1200/1500 mm. Factory-direct from Vasai East.",
+    keywords: ["office l shaped desk", "l shaped desk in office", "computer l shaped desk", "corner workstation", "ergonomic office desk", "workstation desk", "modular workstation"],
+  },
+  "sharing-workstation-side-modesty": {
+    title: "Sharing Office Workstation with Desk Partitions | Trinetra Engineering",
+    description:
+      "Multi-seat sharing workstation table for office with perforated side modesty desk partitions and wire management. 900/1050/1200 mm. Office workstation manufacturer.",
+    keywords: ["office workstation table", "workstation table for office", "desk partitions for office", "office desk with partition", "office desk dividers", "working stations"],
+  },
+  "120-degree-workstation": {
+    title: "120° Modular Office Workstation Cluster | Trinetra Engineering",
+    description:
+      "120 degree office workstation cluster — three seats share one cable spine with perforated desk dividers. Space-saving modular workstation for open-plan offices.",
+    keywords: ["modular workstation", "office workstation", "working stations", "desk dividers", "office workstations cubicles"],
+  },
+  "linear-modular-workstation": {
+    title: "Linear Workstation for Office — Price on Request | Trinetra Engineering",
+    description:
+      "Linear office workstation in 900/1050/1200 mm with SQ.50/SQ.40 frame and electrical raceway. Get linear workstation price direct from the manufacturer.",
+    keywords: ["linear workstation", "linear office workstation", "linear workstation price", "office workstation", "workstation table", "work station for office", "modular workstation"],
+  },
+  "sharing-workstation-c-leg": {
+    title: "Office Workstation Table — C Type Leg | Trinetra Engineering",
+    description:
+      "Sharing office workstation table with C-type leg, perforated desk partitions and cable raceway. Cubicle-style modular workstation in 900/1050/1200 mm.",
+    keywords: ["office workstation table", "workstation office table", "cubicle workstation", "office workstations cubicles", "desk partitions", "office partition panels"],
+  },
+  "sharing-l-type-workstation": {
+    title: "Sharing L Shaped Office Workstation | Trinetra Engineering",
+    description:
+      "Sharing L shaped desk workstation for office teams with perforated side and front modesty and cable routing. 1200/1500 mm. Made in Vasai East, India.",
+    keywords: ["office with l shaped desk", "l shaped desk in office", "corner workstation", "cubicle workstation", "office workstation"],
+  },
+  "conference-table": {
+    title: "Conference & Meeting Room Table — C / D Leg | Trinetra Engineering",
+    description:
+      "Boardroom conference table 2100–3000 mm with C or D leg, riser cover and flip-up box. Office meeting table manufactured direct by Trinetra Engineering.",
+    keywords: ["office conference table", "meeting room table", "boardroom table", "office furniture manufacturer"],
+  },
+  "round-meeting-table": {
+    title: "Round Meeting Table for Office — 4 to 6 Seater | Trinetra Engineering",
+    description:
+      "Round meeting table for office in 750/900/1200 mm — round conference table for 4 or 6 with CRCA powder coated base. Round table for meeting room, factory-direct.",
+    keywords: ["round meeting table", "round conference table", "round meeting room table", "round meeting table for office", "round office meeting table", "round table for meeting room", "round meeting table for 4", "round conference table for 6"],
+  },
+  "cabin-table": {
+    title: "Office Cabin Table — Manager & Boss Cabin | Trinetra Engineering",
+    description:
+      "Office cabin table with D-type leg in 1200/1500/1800 mm — a manager or boss cabin table with perforated modesty. Ask for office cabin table price.",
+    keywords: ["office cabin table", "table for office cabin", "boss cabin table", "manager cabin table", "office cabin table price"],
+  },
+  "linear-modular-workstation-glass": {
+    title: "Linear Workstation with Glass Desk Screens | Trinetra Engineering",
+    description:
+      "Linear modular workstation with 8 mm lacquered glass desk screens, mobile pedestal and raceway. Glass office partition panels between seats. 900/1050/1200 mm.",
+    keywords: ["desk screens", "office partition panels", "desk partitions", "desk dividers", "linear workstation", "office workstation"],
+  },
+  "cabin-executive-table": {
+    title: "Executive Cabin Table — Director & Boss Cabin | Trinetra Engineering",
+    description:
+      "Executive cabin table with D-type leg for director and boss cabins. 1200/1500/1800 mm with full perforated modesty. Boss cabin table design, made to order.",
+    keywords: ["director cabin table", "boss cabin table design", "boss cabin table", "manager cabin table", "office cabin table"],
+  },
+};

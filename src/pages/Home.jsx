@@ -38,6 +38,7 @@ import { AssetVault } from "@/components/AssetVault";
 import { NumberTicker } from "@/components/ui/NumberTicker";
 import { AnimatedGradientText } from "@/components/ui/AnimatedGradientText";
 import DynamicWaves from "@/components/ui/DynamicWaves";
+import { useSeo } from "@/lib/seo";
 import { products } from "@/lib/products";
 import { CircularServices } from "@/components/ui/CircularServices";
 import { HScrollCarousel } from "@/components/HScrollCarousel";
@@ -96,6 +97,13 @@ const focuses = [
 ];
 
 export default function Home() {
+  useSeo({
+    title: "Modular Office Workstation & Office Furniture Manufacturer | Trinetra Engineering",
+    description:
+      "Office furniture manufacturer of modular office workstations, workstation tables, L shaped desks, desk partitions, cabin tables & round meeting tables. ISO 9001 certified, 10-year guarantee, factory-direct from Vasai East.",
+    keywords: ["office workstation", "modular workstation", "workstation table for office", "office workstations cubicles", "linear workstation", "desk partitions", "office l shaped desk", "office cabin table", "round meeting table", "office furniture manufacturer", "office furniture suppliers"],
+    path: "/",
+  });
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <SmoothScroll />
@@ -340,8 +348,10 @@ function Hero() {
               delay={0.35}
               className="mt-8 max-w-2xl text-lg text-white/70 leading-relaxed"
             >
-              Trinetra Engineering manufactures{" "}
-              <strong className="text-white">modular workstations</strong> and{" "}
+              Trinetra Engineering is an{" "}
+              <strong className="text-white">office furniture manufacturer</strong>{" "}
+              of <strong className="text-white">modular office workstations</strong>,
+              cabin tables, meeting tables and{" "}
               <strong className="text-white">sheet metal solutions</strong> for
               India's most demanding offices — customised to your layout,
               powder-coated to your finish, and delivered directly from our
@@ -482,8 +492,8 @@ function ProblemSection() {
           </h2>
           <p className="mt-6 text-base text-steel leading-relaxed">
             Most procurement teams face the same three obstacles when sourcing
-            office workstations for a fit-out. Trinetra Engineering is built to
-            eliminate all three.
+            office workstations, workstation tables and desk partitions for a
+            fit-out. Trinetra Engineering is built to eliminate all three.
           </p>
         </Reveal>
 
@@ -760,8 +770,8 @@ function Products() {
             delay={0.15}
             className="max-w-md text-steel text-base md:text-lg hidden md:block"
           >
-            From bench workstations to boardroom tables — all manufactured in
-            CRCA powder coated steel.
+            From linear and L shaped office workstations to cabin tables and
+            round meeting tables — all manufactured in CRCA powder coated steel.
           </Reveal>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 md:gap-6">

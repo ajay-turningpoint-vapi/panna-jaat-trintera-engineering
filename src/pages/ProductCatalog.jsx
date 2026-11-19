@@ -3,8 +3,16 @@ import { ArrowLeft, ArrowUpRight, ChevronRight } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
 import { products } from "@/lib/products";
+import { useSeo } from "@/lib/seo";
 
 export default function ProductCatalog() {
+  useSeo({
+    title: "Office Workstations, Cabin & Meeting Tables | Trinetra Engineering",
+    description:
+      "Browse modular office workstations, linear workstations, L shaped desks, desk partitions, office cabin tables and round meeting tables — made by an office furniture manufacturer in Vasai East.",
+    keywords: ["office workstation", "modular workstation", "workstation table for office", "linear workstation", "office l shaped desk", "desk partitions", "office cabin table", "round meeting table", "office furniture manufacturer", "office furniture suppliers"],
+    path: "/products",
+  });
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Nav */}
@@ -36,7 +44,7 @@ export default function ProductCatalog() {
               <span className="text-accent-blue">Table Products</span>
             </h1>
             <p className="mt-5 text-base md:text-lg text-white/60 max-w-xl">
-              Every product is manufactured in CRCA powder coated steel at our Vasai East factory — customised to your dimensions and finish.
+              Modular office workstations, linear workstations, L shaped desks, desk partitions, office cabin tables and round meeting tables — every product is manufactured in CRCA powder coated steel at our Vasai East factory, customised to your dimensions and finish.
             </p>
           </Reveal>
         </div>

@@ -13,7 +13,8 @@ import { Logo } from "@/components/Logo";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { Reveal } from "@/components/Reveal";
 import { ContactForm } from "@/components/ContactForm";
-import { products, getProduct } from "@/lib/products";
+import { products, getProduct, productSeo } from "@/lib/products";
+import { useSeo, SITE_URL } from "@/lib/seo";
 import { AnimatedGradientText } from "@/components/ui/AnimatedGradientText";
 import { NumberTicker } from "@/components/ui/NumberTicker";
 import { HScrollCarousel } from "@/components/HScrollCarousel";
@@ -24,18 +25,25 @@ export default function ProductDetail() {
   const [active, setActive] = useState(0);
   const [showSticky, setShowSticky] = useState(false);
 
-  // Set document title and meta description dynamically
-  useEffect(() => {
-    if (product) {
-      document.title = `${product.name} — Trinetra Engineering`;
-      
-      // Update meta description if exists
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) {
-        metaDesc.setAttribute("content", product.tagline);
-      }
-    }
-  }, [product]);
+  const seo = product ? productSeo[product.slug] : null;
+  useSeo({
+    title: seo?.title ?? (product ? `${product.name} — Trinetra Engineering` : "Product not found — Trinetra Engineering"),
+    description: seo?.description ?? product?.tagline,
+    keywords: seo?.keywords,
+    path: `/products/${slug}`,
+    jsonLd: product && {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.name,
+      sku: product.code,
+      description: seo?.description ?? product.tagline,
+      image: product.gallery.map((src) => `${SITE_URL}${encodeURI(src)}`),
+      brand: { "@type": "Brand", name: "Trinetra Engineering" },
+      manufacturer: { "@type": "Organization", name: "Trinetra Engineering", url: SITE_URL },
+      category: "Office Furniture",
+      keywords: seo?.keywords?.join(", "),
+    },
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -84,7 +92,7 @@ export default function ProductDetail() {
               <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-muted border border-border">
                 <img
                   src={product.gallery[active]}
-                  alt={product.name}
+                  alt={`${product.name} — ${seo?.keywords?.[0] ?? "office workstation"} by Trinetra Engineering`}
                   className="h-full w-full object-cover transition-opacity duration-500"
                   loading="eager"
                   decoding="async"
@@ -101,7 +109,7 @@ export default function ProductDetail() {
                   }`}
                   aria-label={`View image ${i + 1}`}
                 >
-                  <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" decoding="async" />
+                  <img src={src} alt={`${product.name} view ${i + 1}`} className="h-full w-full object-cover" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>
@@ -114,6 +122,12 @@ export default function ProductDetail() {
                 {product.name}
               </h1>
               <p className="mt-4 text-lg text-steel">{product.tagline}</p>
+              {seo?.keywords?.length > 0 && (
+                <p className="mt-3 text-xs text-steel/80">
+                  <span className="font-semibold text-ink">Also searched as:</span>{" "}
+                  {seo.keywords.join(" · ")}
+                </p>
+              )}
               <div className="mt-6 flex flex-wrap gap-2">
                 {product.features.map((f) => (
                   <span key={f} className="rounded-full border border-border bg-white px-3 py-1 text-xs font-semibold text-ink">
