@@ -116,6 +116,12 @@ export default function ProductCatalog() {
               >
                 Call +91 99756 71961
               </a>
+              <a
+                href="tel:+918976096509"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-border bg-white px-6 py-3.5 text-sm font-semibold text-ink hover:border-accent-blue hover:text-accent-blue transition-colors"
+              >
+                Call +91 89760 96509
+              </a>
             </div>
           </Reveal>
         </div>

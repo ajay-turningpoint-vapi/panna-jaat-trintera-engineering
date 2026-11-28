@@ -913,10 +913,7 @@ function Contact() {
           </Reveal>
           <div className="mt-8 space-y-4">
             <Reveal delay={0.1}>
-              <a
-                href="tel:+919975671961"
-                className="flex items-center gap-4 rounded-2xl border border-border bg-white p-5 hover:border-accent-blue transition-colors group"
-              >
+              <div className="flex items-center gap-4 rounded-2xl border border-border bg-white p-5 hover:border-accent-blue transition-colors group">
                 <div className="h-11 w-11 rounded-xl bg-accent-blue/10 flex items-center justify-center text-accent-blue">
                   <Phone className="h-5 w-5" />
                 </div>
@@ -924,12 +921,14 @@ function Contact() {
                   <div className="text-xs uppercase tracking-widest text-muted-foreground">
                     Call
                   </div>
-                  <div className="text-base font-bold text-ink">
+                  <a href="tel:+919975671961" className="block text-base font-bold text-ink hover:text-accent-blue">
                     +91 99756 71961
-                  </div>
-                  <div className="text-sm text-steel">+91 89760 96509</div>
+                  </a>
+                  <a href="tel:+918976096509" className="block text-sm text-steel hover:text-accent-blue">
+                    +91 89760 96509
+                  </a>
                 </div>
-              </a>
+              </div>
             </Reveal>
             <Reveal delay={0.15}>
               <a
@@ -1040,8 +1039,8 @@ function Footer() {
             Contact
           </div>
           <ul className="mt-4 space-y-2 text-sm">
-            <li>+91 99756 71961</li>
-            <li>+91 89760 96509</li>
+            <li><a href="tel:+919975671961" className="hover:text-white">+91 99756 71961</a></li>
+            <li><a href="tel:+918976096509" className="hover:text-white">+91 89760 96509</a></li>
             <li>trinetraengg.svp@gmail.com</li>
             <li className="leading-relaxed">
               Gala 3 & 4, K.T. Compound,

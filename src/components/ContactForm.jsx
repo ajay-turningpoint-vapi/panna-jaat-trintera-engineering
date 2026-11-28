@@ -51,7 +51,7 @@ export function ContactForm({ defaultProduct }) {
       toast.success("Inquiry received", { description: "We'll reply within 1 working day." });
     } catch {
       toast.error("Could not send right now", {
-        description: "Please email trinetraengg.svp@gmail.com or call +91 99756 71961.",
+        description: "Please email trinetraengg.svp@gmail.com or call +91 99756 71961 / +91 89760 96509.",
       });
     }
   };
