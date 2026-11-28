@@ -1013,7 +1013,7 @@ function Footer() {
             modularity, delivered with pride.
           </p>
           <p className="mt-4 text-xs text-white/35">
-            www.trinetraengineering.com
+            www.trinetraengineering.in
           </p>
         </div>
         <div>

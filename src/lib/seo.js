@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-export const SITE_URL = "https://www.trinetraengineering.com";
+export const SITE_URL = "https://www.trinetraengineering.in";
 
 function setMeta(attr, key, content) {
   if (!content) return;
