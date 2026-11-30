@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import { Link, useParams } from "react-router-dom";
+import { motion, useScroll, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, ChevronRight, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
@@ -19,7 +21,23 @@ const FEATURED = [
   "round-meeting-table",
 ];
 
+/* Same background treatment as the home page hero: photo, gradient, blueprint grid, parallax */
+function HeroBackground({ src, alt, targetRef }) {
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: targetRef, offset: ["start start", "end start"] });
+  const y = useSpring(useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 160]), { stiffness: 100, damping: 30 });
+  const scale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.12]);
+  return (
+    <motion.div style={{ scale, y }} className="absolute inset-0">
+      <img src={src} alt={alt} className="h-full w-full object-cover opacity-60" loading="eager" decoding="async" fetchPriority="high" />
+      <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/20 to-ink" />
+      <div className="absolute inset-0 blueprint-bg opacity-35" />
+    </motion.div>
+  );
+}
+
 export default function LocationPage() {
+  const heroRef = useRef(null);
   const { slug } = useParams();
   const loc = getLocation(slug);
   const label = loc ? locationLabel(loc) : "";
@@ -75,9 +93,9 @@ export default function LocationPage() {
       </header>
 
       {/* Hero */}
-      <section className="relative bg-ink text-white px-6 py-16 md:py-24 overflow-hidden">
-        <div className="absolute inset-0 blueprint-bg opacity-20 pointer-events-none" />
-        <div className="relative mx-auto max-w-7xl">
+      <section ref={heroRef} className="relative min-h-[80svh] flex items-end bg-ink text-white px-6 pt-24 pb-16 md:pb-24 overflow-hidden">
+        <HeroBackground src={loc.heroImage ?? "/hero.jpg"} alt={`Modular office workstations by Trinetra Engineering for ${label}`} targetRef={heroRef} />
+        <div className="relative mx-auto max-w-7xl w-full">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-xs text-white/50">
             <Link to="/" className="hover:text-white">Home</Link>
             <ChevronRight className="h-3 w-3" />

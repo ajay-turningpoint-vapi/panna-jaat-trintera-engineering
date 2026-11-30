@@ -3,7 +3,8 @@
  * Only facts already stated on the site are used: the client name and area of
  * each completed project, and the two documented case studies. Add real
  * project details (scope, seats, year, photos) to `projects[].details` /
- * `projects[].photos` when available.
+ * `projects[].photos` when available. Set `heroImage` on a location to use its
+ * own background photo; otherwise the home page hero image is used.
  */
 export const locations = [
   {
