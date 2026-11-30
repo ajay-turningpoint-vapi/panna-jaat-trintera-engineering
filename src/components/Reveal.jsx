@@ -1,5 +1,5 @@
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 
 export function Reveal({
   children,
@@ -46,16 +46,20 @@ export function SplitText({ text, className = "" }) {
   return (
     <span ref={ref} className={className} style={{ display: "inline-block" }}>
       {words.map((w, i) => (
-        <span key={i} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom" }}>
+        <Fragment key={i}>
+        {/* real space between words so the heading reads correctly to search engines */}
+        {i > 0 && " "}
+        <span style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom" }}>
           <motion.span
             initial={{ y: "110%" }}
             animate={inView ? { y: 0 } : {}}
             transition={{ duration: 0.8, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-            style={{ display: "inline-block", paddingRight: "0.28em" }}
+            style={{ display: "inline-block" }}
           >
             {w}
           </motion.span>
         </span>
+        </Fragment>
       ))}
     </span>
   );

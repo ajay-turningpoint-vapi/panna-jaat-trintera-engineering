@@ -91,3 +91,23 @@ export function getLocation(slug) {
 export function locationLabel(l) {
   return l.region === "Mumbai" ? `${l.area}, Mumbai` : l.area;
 }
+
+export function locationSeo(loc, siteUrl) {
+  const label = locationLabel(loc);
+  const clients = loc.projects.map((p) => p.client).join(" and ");
+  return {
+    title: `Modular Office Workstations in ${label} | Trinetra Engineering`,
+    description: `Modular office workstations, cabin tables and meeting tables for offices in ${label}. Factory-direct from Vasai East, installed by our own team. Projects include ${clients}.`,
+    keywords: [`office workstation ${loc.area}`, `modular workstation ${loc.area}`, `office furniture manufacturer ${loc.area}`, `office cabin table ${loc.area}`, `workstation table for office ${loc.area}`],
+    path: `/office-workstations/${loc.slug}`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      serviceType: "Modular office workstation manufacturing and installation",
+      name: `Modular Office Workstations in ${label}`,
+      provider: { "@type": "LocalBusiness", name: "Trinetra Engineering", url: siteUrl, telephone: "+91-9975671961" },
+      areaServed: { "@type": "Place", name: `${loc.area}, ${loc.region}` },
+      url: `${siteUrl}/office-workstations/${loc.slug}`,
+    },
+  };
+}

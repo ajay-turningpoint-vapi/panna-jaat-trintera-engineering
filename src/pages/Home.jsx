@@ -38,9 +38,10 @@ import { AssetVault } from "@/components/AssetVault";
 import { NumberTicker } from "@/components/ui/NumberTicker";
 import { AnimatedGradientText } from "@/components/ui/AnimatedGradientText";
 import DynamicWaves from "@/components/ui/DynamicWaves";
-import { useSeo } from "@/lib/seo";
+import { useSeo, SITE_URL } from "@/lib/seo";
+import { LocationProjects } from "@/components/LocationProjects";
 import { LegalLinks } from "@/components/LegalLinks";
-import { locations } from "@/lib/locations";
+import { locations, locationLabel, locationSeo } from "@/lib/locations";
 import { products } from "@/lib/products";
 import { CircularServices } from "@/components/ui/CircularServices";
 import { HScrollCarousel } from "@/components/HScrollCarousel";
@@ -98,21 +99,24 @@ const focuses = [
   { icon: CheckCircle2, label: "Strong Client Relationships" },
 ];
 
-export default function Home() {
-  useSeo({
+const HOME_SEO = {
     title: "Modular Office Workstation & Office Furniture Manufacturer | Trinetra Engineering",
     description:
       "Office furniture manufacturer of modular office workstations, workstation tables, L shaped desks, desk partitions, cabin tables & round meeting tables. Custom-built in CRCA powder coated steel, factory-direct from Vasai East.",
     keywords: ["office workstation", "modular workstation", "workstation table for office", "office workstations cubicles", "linear workstation", "desk partitions", "office l shaped desk", "office cabin table", "round meeting table", "office furniture manufacturer", "office furniture suppliers"],
     path: "/",
-  });
+};
+
+export default function Home({ location }) {
+  useSeo(location ? locationSeo(location, SITE_URL) : HOME_SEO);
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <SmoothScroll />
       <Nav />
-      <Hero />
+      <Hero location={location} />
       <WaveDivider />
       <TrustBar />
+      {location && <LocationProjects location={location} />}
       <ProblemSection />
       <About />
       <Services />
@@ -292,7 +296,8 @@ function Nav() {
 }
 
 /* ───────── HERO ───────── */
-function Hero() {
+function Hero({ location }) {
+  const label = location ? locationLabel(location) : "";
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -331,25 +336,45 @@ function Hero() {
           <div className="lg:col-span-8">
             <Reveal>
               <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur px-3 py-1 text-xs font-semibold tracking-widest uppercase text-white/80 border border-white/15 mb-6">
-                <Factory className="h-3 w-3 text-accent-blue" />
-                Made in India · Vasai East Factory
+                {location ? (
+                  <>
+                    <MapPin className="h-3 w-3 text-accent-blue" />
+                    {location.area}, {location.region} · Made in Vasai East
+                  </>
+                ) : (
+                  <>
+                    <Factory className="h-3 w-3 text-accent-blue" />
+                    Made in India · Vasai East Factory
+                  </>
+                )}
               </div>
             </Reveal>
 
             {/* AIDA - Attention: Bold, specific headline */}
-            <h1 className="text-[clamp(2.8rem,7vw,5.8rem)] leading-[0.93] font-bold text-balance">
-              <SplitText text="Your Office Floor," />
-              <br />
-              <span className="text-accent-blue">
-                <SplitText text="Engineered Direct." />
-              </span>
-            </h1>
+            {location ? (
+              <h1 className="text-[clamp(2.4rem,6vw,5rem)] leading-[0.95] font-bold text-balance">
+                <SplitText text="Modular Office Workstations in" />
+                <br />
+                <span className="text-accent-blue">
+                  <SplitText text={`${label}.`} />
+                </span>
+              </h1>
+            ) : (
+              <h1 className="text-[clamp(2.8rem,7vw,5.8rem)] leading-[0.93] font-bold text-balance">
+                <SplitText text="Your Office Floor," />
+                <br />
+                <span className="text-accent-blue">
+                  <SplitText text="Engineered Direct." />
+                </span>
+              </h1>
+            )}
 
             {/* AIDA - Interest: Who they are + what they do */}
             <Reveal
               delay={0.35}
               className="mt-8 max-w-2xl text-lg text-white/70 leading-relaxed"
             >
+              {location ? location.intro : <>
               Trinetra Engineering is an{" "}
               <strong className="text-white">office furniture manufacturer</strong>{" "}
               of <strong className="text-white">modular office workstations</strong>,
@@ -358,15 +383,27 @@ function Hero() {
               India's most demanding offices — customised to your layout,
               powder-coated to your finish, and delivered directly from our
               Vasai factory.
+              </>}
             </Reveal>
 
             {/* AIDA - Desire: Social proof inline */}
             <Reveal delay={0.45} className="mt-4 text-sm text-white/50">
-              Trusted by{" "}
-              <span className="text-white/80">
-                Kotak Bank · L&T Finance · Magnus Hotel
-              </span>{" "}
-              and 5 more marquee clients.
+              {location ? (
+                <>
+                  Completed in {location.area}:{" "}
+                  <span className="text-white/80">
+                    {location.projects.map((p) => p.client).join(" · ")}
+                  </span>
+                </>
+              ) : (
+                <>
+                  Trusted by{" "}
+                  <span className="text-white/80">
+                    Kotak Bank · L&T Finance · Magnus Hotel
+                  </span>{" "}
+                  and 5 more marquee clients.
+                </>
+              )}
             </Reveal>
 
             {/* AIDA - Action: CTAs */}
