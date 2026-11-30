@@ -40,6 +40,7 @@ import { AnimatedGradientText } from "@/components/ui/AnimatedGradientText";
 import DynamicWaves from "@/components/ui/DynamicWaves";
 import { useSeo } from "@/lib/seo";
 import { LegalLinks } from "@/components/LegalLinks";
+import { locations } from "@/lib/locations";
 import { products } from "@/lib/products";
 import { CircularServices } from "@/components/ui/CircularServices";
 import { HScrollCarousel } from "@/components/HScrollCarousel";
@@ -80,14 +81,14 @@ const stats = [
 ];
 
 const projects = [
-  { name: "Magnus Hotel", city: "Pune" },
-  { name: "Kotak Bank", city: "Lower Parel" },
-  { name: "L&T Finance", city: "Pune" },
-  { name: "Business Bay", city: "Malad" },
-  { name: "Disa at Hiranandani Estate", city: "Thane" },
-  { name: "Friends Business Bay", city: "Borivali" },
-  { name: "Veedol Ltd.", city: "Vikhroli" },
-  { name: "Arenesha AI Lab Spaces", city: "Hyderabad" },
+  { name: "Magnus Hotel", city: "Pune", slug: "pune" },
+  { name: "Kotak Bank", city: "Lower Parel", slug: "lower-parel" },
+  { name: "L&T Finance", city: "Pune", slug: "pune" },
+  { name: "Business Bay", city: "Malad", slug: "malad" },
+  { name: "Disa at Hiranandani Estate", city: "Thane", slug: "thane" },
+  { name: "Friends Business Bay", city: "Borivali", slug: "borivali" },
+  { name: "Veedol Ltd.", city: "Vikhroli", slug: "vikhroli" },
+  { name: "Arenesha AI Lab Spaces", city: "Hyderabad", slug: "hyderabad" },
 ];
 
 const focuses = [
@@ -865,7 +866,11 @@ function Projects() {
         <div className="mt-16 border-t border-white/10">
           {projects.map((p, i) => (
             <Reveal key={p.name} delay={i * 0.05}>
-              <div className="group flex items-center justify-between gap-6 py-7 border-b border-white/10 hover:px-4 transition-all">
+              <Link
+                to={`/office-workstations/${p.slug}`}
+                aria-label={`${p.name}, ${p.city} — office workstations in ${p.city}`}
+                className="group flex items-center justify-between gap-6 py-7 border-b border-white/10 hover:px-4 transition-all"
+              >
                 <div className="flex items-center gap-8">
                   <div className="text-sm font-mono text-white/35 tabular-nums w-6 shrink-0">
                     {String(i + 1).padStart(2, "0")}
@@ -878,7 +883,7 @@ function Projects() {
                   </div>
                 </div>
                 <ArrowUpRight className="h-7 w-7 text-white/30 group-hover:text-accent-blue group-hover:rotate-45 transition-all shrink-0" />
-              </div>
+              </Link>
             </Reveal>
           ))}
         </div>
@@ -1005,7 +1010,7 @@ function Contact() {
 function Footer() {
   return (
     <footer className="bg-ink text-white/65">
-      <div className="mx-auto max-w-7xl px-6 py-16 grid md:grid-cols-3 gap-12">
+      <div className="mx-auto max-w-7xl px-6 py-16 grid md:grid-cols-4 gap-12">
         <div>
           <Logo mono className="text-white" />
           <p className="mt-6 text-sm max-w-xs leading-relaxed">
@@ -1033,6 +1038,20 @@ function Footer() {
                 </li>
               ),
             )}
+          </ul>
+        </div>
+        <div>
+          <div className="text-xs uppercase tracking-[0.3em] text-white/35">
+            Areas We Serve
+          </div>
+          <ul className="mt-4 space-y-2 text-sm">
+            {locations.map((l) => (
+              <li key={l.slug}>
+                <Link to={`/office-workstations/${l.slug}`} className="hover:text-accent-blue transition-colors">
+                  Office workstations in {l.area}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
         <div>

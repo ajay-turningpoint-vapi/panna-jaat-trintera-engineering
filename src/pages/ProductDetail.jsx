@@ -19,6 +19,7 @@ import { AnimatedGradientText } from "@/components/ui/AnimatedGradientText";
 import { NumberTicker } from "@/components/ui/NumberTicker";
 import { HScrollCarousel } from "@/components/HScrollCarousel";
 import { LegalLinks } from "@/components/LegalLinks";
+import { locations } from "@/lib/locations";
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -221,11 +222,11 @@ export default function ProductDetail() {
               </div>
               <div className="text-xs uppercase tracking-[0.4em] text-accent-blue font-semibold mb-6">Our Completed Projects Include</div>
               <div className="grid sm:grid-cols-2 gap-3">
-                {["Magnus Hotel — Pune", "Kotak Bank — Lower Parel", "L&T Finance — Pune", "Business Bay — Malad", "Disa at Hiranandani Estate — Thane", "Friends Business Bay — Borivali", "Veedol Ltd. — Vikhroli", "Arenesha AI Lab Spaces — Hyderabad"].map((proj) => (
-                  <div key={proj} className="flex items-center gap-3 rounded-xl border border-border/60 bg-white px-4 py-3">
+                {locations.flatMap((l) => l.projects.map((p) => ({ proj: `${p.client} — ${l.area}`, slug: l.slug }))).map(({ proj, slug }) => (
+                  <Link key={proj} to={`/office-workstations/${slug}`} className="flex items-center gap-3 rounded-xl border border-border/60 bg-white px-4 py-3 hover:border-accent-blue transition-colors">
                     <CheckCircle2 className="h-4 w-4 text-accent-blue shrink-0" />
                     <span className="text-sm font-semibold text-ink">{proj}</span>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>

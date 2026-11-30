@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 const stories = [
   {
     client: "L&T Finance",
-    location: "Mumbai",
+    location: "Pune",
     summary:
       "A bare floorplate transformed into a fully cable-managed open-plan office — linear modular workstations with matching cabin tables, fabricated and installed from our Vasai East factory.",
     before: "/case1_before.png",

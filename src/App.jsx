@@ -10,6 +10,7 @@ const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const ProductCatalog = lazy(() => import("./pages/ProductCatalog"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const Terms = lazy(() => import("./pages/Terms"));
+const LocationPage = lazy(() => import("./pages/LocationPage"));
 
 /* Minimal loading state */
 function PageFallback() {
@@ -31,6 +32,7 @@ function App() {
           <Route path="/products/:slug" element={<ProductDetail />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/office-workstations/:slug" element={<LocationPage />} />
         </Routes>
       </Suspense>
       <ConsentBanner />
