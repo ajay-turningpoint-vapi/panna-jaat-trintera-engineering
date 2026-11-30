@@ -40,7 +40,7 @@ export function ContactForm({ defaultProduct }) {
   const onSubmit = async ({ consent, website, ...data }) => {
     if (website) return; // bot filled the hidden field — silently drop
     try {
-      const res = await fetch("https://formsubmit.co/ajax/trinetraengg.svp@gmail.com", {
+      const res = await fetch("https://formsubmit.co/ajax/58fc37ac49840a5e5dc700ee81012376", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
