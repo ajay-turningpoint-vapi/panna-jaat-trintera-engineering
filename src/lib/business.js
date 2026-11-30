@@ -4,5 +4,5 @@ export const BUSINESS = {
   email: "trinetraengg.svp@gmail.com",
   phone: "+91 99756 71961",
   phone2: "+91 89760 96509",
-  grievanceOfficer: "Proprietor, Trinetra Engineering",
+  grievanceOfficer: "Panna Jath, Proprietor, Trinetra Engineering",
 };

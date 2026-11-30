@@ -185,7 +185,7 @@ function Nav() {
           {/* Desktop CTAs */}
           <div className="hidden md:flex items-center gap-3">
             <a
-              href="https://wa.me/917972251822?text=Hi%20Trinetra%20Engineering%2C%20I%20would%20like%20to%20inquire%20about%20your%20workstation%20solutions."
+              href="https://wa.me/919975671961?text=Hi%20Trinetra%20Engineering%2C%20I%20would%20like%20to%20inquire%20about%20your%20workstation%20solutions."
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center justify-center h-9 w-9 rounded-full border border-[#25D366]/30 bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366]/20 transition-colors"
@@ -274,7 +274,7 @@ function Nav() {
                   <Phone className="h-4 w-4" /> Call Us
                 </a>
                 <a
-                  href="https://wa.me/917972251822?text=Hi%20Trinetra%20Engineering%2C%20I%20would%20like%20to%20inquire%20about%20your%20workstation%20solutions."
+                  href="https://wa.me/919975671961?text=Hi%20Trinetra%20Engineering%2C%20I%20would%20like%20to%20inquire%20about%20your%20workstation%20solutions."
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center justify-center gap-2 mt-3 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 px-6 py-3 text-sm font-medium w-full hover:bg-green-500/20 transition-colors"
@@ -933,7 +933,7 @@ function Contact() {
             </Reveal>
             <Reveal delay={0.15}>
               <a
-                href="https://wa.me/917972251822?text=Hi%20Trinetra%20Engineering%2C%20I%20would%20like%20to%20inquire%20about%20your%20workstation%20solutions."
+                href="https://wa.me/919975671961?text=Hi%20Trinetra%20Engineering%2C%20I%20would%20like%20to%20inquire%20about%20your%20workstation%20solutions."
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-4 rounded-2xl border border-border bg-white p-5 hover:border-[#25D366] transition-colors group"
