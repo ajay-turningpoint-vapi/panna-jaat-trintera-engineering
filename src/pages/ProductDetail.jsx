@@ -7,6 +7,10 @@ import {
   ChevronRight,
   ShieldCheck,
   Check,
+  BadgeCheck,
+  Layers,
+  Award,
+  Factory,
   Phone,
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
@@ -305,8 +309,8 @@ export default function ProductDetail() {
                 desc: "We do not use random sub-contractors. Our own factory-trained assembly crew handles site logistics and installation."
               },
               {
-                title: "Compliance & Load Certs",
-                desc: "All structural components are certified under BIFMA standards with IS 513 cold-rolled carbon steel frames."
+                title: "Compliance Certificates on Request",
+                desc: "For selected products, we can supply BIFMA-standard compliance and IS 513 steel certificates when you ask — confirmed in your quotation."
               }
             ].map((item, idx) => (
               <Reveal 
@@ -333,8 +337,8 @@ export default function ProductDetail() {
           <Reveal>
             <div className="text-center mb-10">
               <div className="text-xs uppercase tracking-[0.4em] text-accent-blue font-bold">Quality You Can Trust</div>
-              <h2 className="mt-3 text-xl md:text-2xl font-bold leading-tight text-ink">Certified & Guaranteed</h2>
-              <p className="mt-3 text-sm text-steel max-w-xl mx-auto">Every workstation we ship meets stringent quality benchmarks — backed by certifications and a decade-long guarantee.</p>
+              <h2 className="mt-3 text-xl md:text-2xl font-bold leading-tight text-ink">Certifications & Warranty on Request</h2>
+              <p className="mt-3 text-sm text-steel max-w-xl mx-auto">The certifications and extended warranty below are available for selected products when you ask for them. What applies to your order is confirmed in writing in your quotation.</p>
             </div>
           </Reveal>
           <HScrollCarousel
@@ -342,19 +346,19 @@ export default function ProductDetail() {
             itemClassName="h-full"
           >
             {[
-              { img: "/badges/iso_9001.png", title: "ISO 9001:2015", subtitle: "Certified Operations", desc: "Standardized fabrication and assembly workflow." },
-              { img: "/badges/bifma.png", title: "BIFMA Compliant", subtitle: "Durability Standards", desc: "Safety, load stability, and ergonomic compliance." },
-              { img: "/badges/steel_quality.png", title: "IS 513 Steel Grade", subtitle: "Heavy Cold-Rolled Carbon", desc: "Autobody-grade steel sheet for sag-proof joints." },
-              { img: "/badges/ten_year_guarantee.png", title: "10-Year Guarantee", subtitle: "Ironclad Warranty", desc: "Free replacement for any frame bending or rusting." },
-              { img: "/badges/make_in_india.png", title: "100% Make In India", subtitle: "Factory-Direct Value", desc: "Proudly manufactured locally in Vasai East." },
+              { Icon: BadgeCheck, title: "ISO 9001:2015", subtitle: "On request", desc: "Available for selected products on customer demand." },
+              { Icon: ShieldCheck, title: "BIFMA Compliance", subtitle: "On request", desc: "Safety and load-stability compliance for selected products on customer demand." },
+              { Icon: Layers, title: "IS 513 Steel Grade", subtitle: "On request", desc: "Cold-rolled carbon steel with mill certificate for selected products on customer demand." },
+              { Icon: Award, title: "Extended Warranty", subtitle: "On request", desc: "Up to 10 years on frames for selected products. Terms are stated in your quotation." },
+              { Icon: Factory, title: "Made in India", subtitle: "Factory-Direct Value", desc: "Manufactured at our own factory in Vasai East." },
             ].map((c) => (
               <Reveal 
                 key={c.title} 
                 className="bg-white rounded-2xl border border-border p-5 text-center hover:border-accent-blue/40 transition-colors shadow-sm flex flex-col justify-between items-center w-full h-full"
               >
                 <div>
-                  <div className="inline-flex items-center justify-center mb-4 h-20 w-20 overflow-hidden rounded-full border border-border/40 bg-muted/10">
-                    <img src={c.img} alt={c.title} className="h-full w-full object-contain" />
+                  <div className="inline-flex items-center justify-center mb-4 h-16 w-16 rounded-full bg-accent-blue/10 text-accent-blue">
+                    <c.Icon className="h-8 w-8" aria-hidden="true" />
                   </div>
                   <h4 className="text-sm font-bold text-ink leading-tight">{c.title}</h4>
                   <div className="text-[10px] font-semibold text-accent-blue mt-1 uppercase tracking-wider">{c.subtitle}</div>

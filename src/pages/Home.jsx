@@ -68,7 +68,7 @@ const services = [
   {
     icon: Paintbrush,
     title: "Powder Coating & Finishing",
-    copy: "7-step pretreatment. 60-micron electrostatic coat. Baked at 200°C. Built to last a decade.",
+    copy: "7-step pretreatment. 60-micron electrostatic coat. Baked at 200°C. Built for long-term commercial use.",
   },
 ];
 
@@ -101,7 +101,7 @@ export default function Home() {
   useSeo({
     title: "Modular Office Workstation & Office Furniture Manufacturer | Trinetra Engineering",
     description:
-      "Office furniture manufacturer of modular office workstations, workstation tables, L shaped desks, desk partitions, cabin tables & round meeting tables. ISO 9001 certified, 10-year guarantee, factory-direct from Vasai East.",
+      "Office furniture manufacturer of modular office workstations, workstation tables, L shaped desks, desk partitions, cabin tables & round meeting tables. Custom-built in CRCA powder coated steel, factory-direct from Vasai East.",
     keywords: ["office workstation", "modular workstation", "workstation table for office", "office workstations cubicles", "linear workstation", "desk partitions", "office l shaped desk", "office cabin table", "round meeting table", "office furniture manufacturer", "office furniture suppliers"],
     path: "/",
   });
