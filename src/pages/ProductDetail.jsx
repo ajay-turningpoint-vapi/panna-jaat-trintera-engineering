@@ -7,10 +7,6 @@ import {
   ChevronRight,
   ShieldCheck,
   Check,
-  BadgeCheck,
-  Layers,
-  Award,
-  Factory,
   Phone,
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
@@ -346,19 +342,19 @@ export default function ProductDetail() {
             itemClassName="h-full"
           >
             {[
-              { Icon: BadgeCheck, title: "ISO 9001:2015", subtitle: "On request", desc: "Available for selected products on customer demand." },
-              { Icon: ShieldCheck, title: "BIFMA Compliance", subtitle: "On request", desc: "Safety and load-stability compliance for selected products on customer demand." },
-              { Icon: Layers, title: "IS 513 Steel Grade", subtitle: "On request", desc: "Cold-rolled carbon steel with mill certificate for selected products on customer demand." },
-              { Icon: Award, title: "Extended Warranty", subtitle: "On request", desc: "Up to 10 years on frames for selected products. Terms are stated in your quotation." },
-              { Icon: Factory, title: "Made in India", subtitle: "Factory-Direct Value", desc: "Manufactured at our own factory in Vasai East." },
+              { img: "/badges/iso_9001.png", title: "ISO 9001:2015", subtitle: "On request", desc: "Available for selected products on customer demand." },
+              { img: "/badges/bifma.png", title: "BIFMA Compliance", subtitle: "On request", desc: "Safety and load-stability compliance for selected products on customer demand." },
+              { img: "/badges/steel_quality.png", title: "IS 513 Steel Grade", subtitle: "On request", desc: "Cold-rolled carbon steel with mill certificate for selected products on customer demand." },
+              { img: "/badges/ten_year_guarantee.png", title: "Extended Warranty", subtitle: "On request", desc: "Up to 10 years on frames for selected products. Terms are stated in your quotation." },
+              { img: "/badges/make_in_india.png", title: "Made in India", subtitle: "Factory-Direct Value", desc: "Manufactured at our own factory in Vasai East." },
             ].map((c) => (
               <Reveal 
                 key={c.title} 
                 className="bg-white rounded-2xl border border-border p-5 text-center hover:border-accent-blue/40 transition-colors shadow-sm flex flex-col justify-between items-center w-full h-full"
               >
                 <div>
-                  <div className="inline-flex items-center justify-center mb-4 h-16 w-16 rounded-full bg-accent-blue/10 text-accent-blue">
-                    <c.Icon className="h-8 w-8" aria-hidden="true" />
+                  <div className="inline-flex items-center justify-center mb-4 h-20 w-20 overflow-hidden rounded-full border border-border/40 bg-muted/10">
+                    <img src={c.img} alt={c.title} className="h-full w-full object-contain" />
                   </div>
                   <h4 className="text-sm font-bold text-ink leading-tight">{c.title}</h4>
                   <div className="text-[10px] font-semibold text-accent-blue mt-1 uppercase tracking-wider">{c.subtitle}</div>
