@@ -18,6 +18,7 @@ import { useSeo, SITE_URL } from "@/lib/seo";
 import { AnimatedGradientText } from "@/components/ui/AnimatedGradientText";
 import { NumberTicker } from "@/components/ui/NumberTicker";
 import { HScrollCarousel } from "@/components/HScrollCarousel";
+import { LegalLinks } from "@/components/LegalLinks";
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -500,6 +501,13 @@ export default function ProductDetail() {
           </HScrollCarousel>
         </div>
       </section>
+
+      <footer className="bg-ink text-white/60 px-6 pt-8 pb-28 text-sm">
+        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span>© {new Date().getFullYear()} Trinetra Engineering — Vasai East, Maharashtra</span>
+          <LegalLinks />
+        </div>
+      </footer>
 
       {/* Sticky Bottom CTA Bar */}
       <div className={`fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur border-t border-border py-4 px-6 shadow-[0_-8px_30px_rgb(0,0,0,0.06)] transition-all duration-300 transform ${

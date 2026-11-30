@@ -1,12 +1,19 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (Google Analytics) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TC8GTJDZ"></script>
+    <!-- Google tag (Google Analytics): loaded ONLY after the visitor accepts analytics (DPDP Act consent) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      window.loadGoogleTag = function () {
+        if (window.__gtLoaded) return; window.__gtLoaded = true;
+        gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        gtag('js', new Date());
+        var s = document.createElement('script'); s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TC8GTJDZ';
+        document.head.appendChild(s);
+      };
+      try { if (localStorage.getItem('te-analytics-consent') === 'granted') window.loadGoogleTag(); } catch (e) {}
     </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo.png" />

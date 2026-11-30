@@ -3,10 +3,13 @@ import { lazy, Suspense } from "react";
 import Home from "./pages/Home";
 import { Toaster } from "sonner";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { ConsentBanner } from "./components/ConsentBanner";
 
 /* Lazy-load non-critical routes for smaller initial bundle */
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const ProductCatalog = lazy(() => import("./pages/ProductCatalog"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const Terms = lazy(() => import("./pages/Terms"));
 
 /* Minimal loading state */
 function PageFallback() {
@@ -26,8 +29,11 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<ProductCatalog />} />
           <Route path="/products/:slug" element={<ProductDetail />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<Terms />} />
         </Routes>
       </Suspense>
+      <ConsentBanner />
       <Toaster position="bottom-right" richColors />
     </BrowserRouter>
   );

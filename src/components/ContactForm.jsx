@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Loader2, Send, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
+import { Link } from "react-router-dom";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(80),
@@ -13,6 +14,8 @@ const schema = z.object({
   product: z.string().min(1, "Pick a product interest"),
   seats: z.string().max(20).optional().or(z.literal("")),
   message: z.string().trim().min(10, "Tell us a little more (10+ chars)").max(1500),
+  consent: z.literal(true, { error: "Please tick the box so we can reply to your enquiry" }),
+  website: z.string().max(0).optional(), // honeypot: real visitors never fill this
 });
 
 const getInputCls = (hasError) =>
@@ -31,10 +34,11 @@ export function ContactForm({ defaultProduct }) {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(schema),
-    defaultValues: { product: defaultProduct ?? "" },
+    defaultValues: { product: defaultProduct ?? "", consent: false },
   });
 
-  const onSubmit = async (data) => {
+  const onSubmit = async ({ consent, website, ...data }) => {
+    if (website) return; // bot filled the hidden field — silently drop
     try {
       const res = await fetch("https://formsubmit.co/ajax/trinetraengg.svp@gmail.com", {
         method: "POST",
@@ -42,12 +46,14 @@ export function ContactForm({ defaultProduct }) {
         body: JSON.stringify({
           _subject: `New workstation inquiry — ${data.product}`,
           _template: "table",
+          _captcha: "false",
           ...data,
+          consent: consent ? `Yes — agreed to Privacy Policy (v30-Nov-2026) at ${new Date().toISOString()}` : "No",
         }),
       });
       if (!res.ok) throw new Error("Network");
       setSent(true);
-      reset({ product: defaultProduct ?? "" });
+      reset({ product: defaultProduct ?? "", consent: false });
       toast.success("Inquiry received", { description: "We'll reply within 1 working day." });
     } catch {
       toast.error("Could not send right now", {
@@ -76,7 +82,7 @@ export function ContactForm({ defaultProduct }) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="rounded-2xl border border-border bg-white p-6 md:p-8 space-y-4" noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className="relative rounded-2xl border border-border bg-white p-6 md:p-8 space-y-4" noValidate>
       <div className="grid sm:grid-cols-2 gap-4">
         <Field label="Name" error={errors.name?.message}>
           <input {...register("name")} placeholder="Your name" className={getInputCls(!!errors.name)} />
@@ -119,6 +125,29 @@ export function ContactForm({ defaultProduct }) {
           className={getInputCls(!!errors.message) + " resize-y"}
         />
       </Field>
+      {/* Honeypot: hidden from people, catches spam bots */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>
+          Leave this empty
+          <input type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+        </label>
+      </div>
+      <div>
+        <label className="flex items-start gap-3 text-xs leading-relaxed text-steel">
+          <input
+            type="checkbox"
+            {...register("consent")}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent-blue)]"
+          />
+          <span>
+            I agree to Trinetra Engineering using the details above to respond to my enquiry, send a quotation and
+            contact me by phone, email or WhatsApp about it, as described in the{" "}
+            <Link to="/privacy-policy" target="_blank" className="text-accent-blue underline">Privacy Policy</Link>. I can
+            withdraw consent any time by emailing trinetraengg.svp@gmail.com.
+          </span>
+        </label>
+        {errors.consent && <span className="mt-1 block text-xs text-red-600">{errors.consent.message}</span>}
+      </div>
       <button
         type="submit"
         disabled={isSubmitting}

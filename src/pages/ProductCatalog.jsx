@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, ChevronRight } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
 import { products } from "@/lib/products";
+import { LegalLinks } from "@/components/LegalLinks";
 import { useSeo } from "@/lib/seo";
 
 export default function ProductCatalog() {
@@ -132,6 +133,7 @@ export default function ProductCatalog() {
         <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4">
           <Logo mono className="text-white" />
           <span>© {new Date().getFullYear()} Trinetra Engineering — Vasai East, Maharashtra</span>
+          <LegalLinks />
         </div>
       </footer>
     </div>

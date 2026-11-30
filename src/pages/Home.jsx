@@ -39,6 +39,7 @@ import { NumberTicker } from "@/components/ui/NumberTicker";
 import { AnimatedGradientText } from "@/components/ui/AnimatedGradientText";
 import DynamicWaves from "@/components/ui/DynamicWaves";
 import { useSeo } from "@/lib/seo";
+import { LegalLinks } from "@/components/LegalLinks";
 import { products } from "@/lib/products";
 import { CircularServices } from "@/components/ui/CircularServices";
 import { HScrollCarousel } from "@/components/HScrollCarousel";
@@ -1051,12 +1052,12 @@ function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-6 py-6 flex items-center justify-between text-xs text-white/35">
+        <div className="mx-auto max-w-7xl px-6 py-6 flex flex-col sm:flex-row gap-3 items-center justify-between text-xs text-white/35">
           <span>
             © {new Date().getFullYear()} Trinetra Engineering. All rights
             reserved.
           </span>
-          <span>Vasai East, Maharashtra</span>
+          <LegalLinks />
         </div>
       </div>
     </footer>
